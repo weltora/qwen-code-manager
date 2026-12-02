@@ -179,23 +179,30 @@ public sealed class QwenService(AppPaths paths, IProcessRunner runner, ILogger l
             launchArgs = string.Empty;
         }
 
-        // Windows Terminal, if present, gives the user resize/split/scroll for free.
-        var wt = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            @"Microsoft\WindowsApps\wt.exe");
+        logger.Log(LogLevel.Info,
+            $"Launch call: exe='{exe}' args='{launchArgs}' mode={mode}");
+
+        // Windows Terminal gives the user resize/split/scroll for free.
+        // The stub at LocalAppData\WindowsApps\wt.exe is 0 bytes — always resolve
+        // the real path from registry (App Paths) or fall back to plain cmd.exe.
+        var wt = ResolveTerminal();
 
         try
         {
             int pid;
-            if (File.Exists(wt))
+            if (wt is not null && File.Exists(wt) && new FileInfo(wt).Length > 0)
             {
                 // /k keeps the shell open after Qwen exits so errors stay readable.
-                var wtArgs = $"-d {QuotesIfNeeded(project.Path)} cmd.exe /d /k {BuildCmdInvocation(exe, launchArgs)}";
+                var build = BuildCmdInvocation(exe, launchArgs);
+                var wtArgs = $"-d {QuotesIfNeeded(project.Path)} cmd.exe /d /k {build}";
+                logger.Log(LogLevel.Info, $"WT launch args: {wtArgs}");
                 pid = runner.StartDetached(wt, wtArgs, project.Path);
             }
             else
             {
-                var cmdArgs = $"/d /k {BuildCmdInvocation(exe, launchArgs)}";
+                var build = BuildCmdInvocation(exe, launchArgs);
+                var cmdArgs = $"/d /k {build}";
+                logger.Log(LogLevel.Info, $"CMD launch args: {cmdArgs}");
                 pid = runner.StartDetached("cmd.exe", cmdArgs, project.Path);
             }
 
@@ -243,6 +250,31 @@ public sealed class QwenService(AppPaths paths, IProcessRunner runner, ILogger l
         return value.Contains(' ') && !value.StartsWith('"')
             ? "\"" + value + "\""
             : value;
+    }
+
+    /// <summary>Resolves the real Windows Terminal executable path.
+    /// The stub at LocalAppData\WindowsApps\wt.exe is 0 bytes; we must go through App Paths.</summary>
+    private static string? ResolveTerminal()
+    {
+        try
+        {
+            using var hkcu = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
+                @"Software\Microsoft\Windows\CurrentVersion\App Paths\wt.exe");
+            if (hkcu is not null)
+            {
+                var path = hkcu.GetValue("") as string;
+                if (!string.IsNullOrEmpty(path) && File.Exists(path))
+                {
+                    return path;
+                }
+            }
+        }
+        catch
+        {
+            // Registry access may fail in sandboxed contexts.
+        }
+
+        return null;
     }
 }
 
