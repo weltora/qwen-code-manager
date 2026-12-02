@@ -28,7 +28,7 @@ public static class ProjectEditDialog
 
         var dialog = new ContentDialog
         {
-            XamlRoot = ((FrameworkElement)App.MainWindow.Content).XamlRoot,
+            XamlRoot = App.MainWindow?.Content is FrameworkElement fe ? fe.XamlRoot : null,
             Title = "Изменить проект",
             Content = panel,
             PrimaryButtonText = "Сохранить",

@@ -47,6 +47,15 @@ public partial class ProjectViewModel : ObservableObject
     private bool _canContinue;
 
     [ObservableProperty]
+    private bool _isSelected;
+
+    public void SetSelected(bool value)
+    {
+        if (IsSelected == value) return;
+        IsSelected = value;
+    }
+
+    [ObservableProperty]
     private BitmapImage? _cover;
 
     [ObservableProperty]
@@ -131,11 +140,21 @@ public partial class ProjectViewModel : ObservableObject
 
             var coverPath = await _services.Covers.ResolveAsync(
                 Entry, _services.Settings.Settings.GitHubCoverLookup).ConfigureAwait(true);
+            Cover = null;
             if (coverPath is not null)
             {
-                var bitmap = new BitmapImage();
-                bitmap.UriSource = new Uri(coverPath);
-                Cover = bitmap;
+                try
+                {
+                    var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(System.IO.Path.GetFullPath(coverPath));
+                    using var stream = await file.OpenReadAsync();
+                    var bitmap = new BitmapImage();
+                    await bitmap.SetSourceAsync(stream);
+                    Cover = bitmap;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or System.Runtime.InteropServices.COMException)
+                {
+                    _services.Logger.Warn($"Cover could not be decoded ({ex.GetType().Name}).");
+                }
             }
 
             ErrorMessage = null;

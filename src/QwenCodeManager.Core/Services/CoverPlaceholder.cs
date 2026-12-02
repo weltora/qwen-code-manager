@@ -9,6 +9,8 @@ namespace QwenCodeManager.Core.Services;
 /// </summary>
 public static class CoverPlaceholder
 {
+    private static readonly object PublishGate = new();
+
     private static readonly (string Bg, string Accent)[] Palette =
     [
         ("#232A31", "#2E9E9E"), // graphite + teal
@@ -55,7 +57,19 @@ public static class CoverPlaceholder
         g.DrawString(initials, font, textBrush, 24, (height - size.Height) / 2);
 
         Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
-        bitmap.Save(targetPath, ImageFormat.Png);
+        var temporaryPath = targetPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            bitmap.Save(temporaryPath, ImageFormat.Png);
+            lock (PublishGate)
+            {
+                File.Move(temporaryPath, targetPath, overwrite: true);
+            }
+        }
+        finally
+        {
+            File.Delete(temporaryPath);
+        }
     }
 
     private static string Initials(string text)

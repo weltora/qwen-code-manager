@@ -40,9 +40,25 @@ public partial class MainViewModel : ObservableObject
 
     partial void OnSelectedProjectChanged(ProjectViewModel? value)
     {
+        // Clear selection flag on previously-selected card
+        var previous = _lastSelectedProject;
+        if (previous is not null && previous != value)
+        {
+            previous.SetSelected(false);
+        }
+
         Detail.Attach(value);
         OnPropertyChanged(nameof(HasSelection));
+
+        // Set selection flag on newly-selected card
+        if (value is not null)
+        {
+            value.SetSelected(true);
+        }
+        _lastSelectedProject = value;
     }
+
+    private ProjectViewModel? _lastSelectedProject;
 
     public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
 

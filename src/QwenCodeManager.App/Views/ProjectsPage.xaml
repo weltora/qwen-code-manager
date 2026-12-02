@@ -73,8 +73,13 @@
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ListViewItem">
-                                            <ContentPresenter Content="{TemplateBinding Content}"
-                                                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                            <ListViewItemPresenter HorizontalContentAlignment="Stretch"
+                                                                   ContentMargin="2"
+                                                                   SelectedBackground="{StaticResource SelectedBorderBrush}"
+                                                                   SelectedPointerOverBackground="{StaticResource SelectedBorderBrush}"
+                                                                   SelectedPressedBackground="{StaticResource SelectedBorderBrush}"
+                                                                   PointerOverBackground="{StaticResource BgElevatedBrush}"
+                                                                   CornerRadius="14" />
                                         </ControlTemplate>
                                     </Setter.Value>
                                 </Setter>
@@ -82,18 +87,8 @@
                         </ListView.ItemContainerStyle>
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="vm:ProjectViewModel">
-                                <Border x:Name="CardRoot" Style="{StaticResource CardBorderStyle}" Padding="12" Margin="0,2">
-                                    <VisualStateManager.VisualStateGroups>
-                                        <VisualStateGroup x:Name="SelectionStates">
-                                            <VisualState x:Name="Unselected" />
-                                            <VisualState x:Name="Selected">
-                                                <VisualState.Setters>
-                                                    <Setter Target="CardRoot.BorderBrush" Value="{StaticResource SelectedBorderBrush}" />
-                                                    <Setter Target="CardRoot.BorderThickness" Value="1.5" />
-                                                </VisualState.Setters>
-                                            </VisualState>
-                                        </VisualStateGroup>
-                                    </VisualStateManager.VisualStateGroups>
+                                <Border Style="{StaticResource CardBorderStyle}" Padding="12" Margin="0,2"
+                                        Background="{x:Bind IsSelected, Mode=OneWay, Converter={StaticResource SelectedBrushConverter}}">
                                     <Grid ColumnSpacing="12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
@@ -157,8 +152,10 @@
 
                     <!-- Header -->
                     <Border CornerRadius="12" Background="{StaticResource BgElevatedBrush}" Height="120">
-                        <Grid>
-                            <Image Source="{x:Bind ViewModel.Detail.Cover, Mode=OneWay}" Stretch="UniformToFill" Opacity="0.45" />
+                        <Grid x:Name="CoverHeader" DataContext="{x:Bind ViewModel.Detail}">
+                            <Grid.Background>
+                                <ImageBrush ImageSource="{Binding Cover, Mode=OneWay}" Stretch="UniformToFill" Opacity="0.65" />
+                            </Grid.Background>
                             <Grid Padding="16" ColumnSpacing="14">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />

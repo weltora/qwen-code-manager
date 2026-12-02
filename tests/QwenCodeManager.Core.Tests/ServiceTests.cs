@@ -264,6 +264,26 @@ public class CoverTests
     }
 
     [Fact]
+    public async Task ConcurrentPlaceholderWritesPublishCompleteImage()
+    {
+        using var temp = new TempRoot();
+        var target = Path.Combine(temp.Root, "cover.png");
+        using var start = new SemaphoreSlim(0);
+        var writers = Enumerable.Range(0, 8).Select(async _ =>
+        {
+            await start.WaitAsync();
+            CoverPlaceholder.Generate("Demo", target);
+        }).ToArray();
+        start.Release(writers.Length);
+        await Task.WhenAll(writers);
+
+        using var image = System.Drawing.Image.FromFile(target);
+        Assert.Equal(480, image.Width);
+        Assert.Equal(240, image.Height);
+        Assert.Single(Directory.GetFiles(temp.Root));
+    }
+
+    [Fact]
     public async Task OfflineCoverFallsBackToPlaceholder()
     {
         using var temp = new TempRoot();
