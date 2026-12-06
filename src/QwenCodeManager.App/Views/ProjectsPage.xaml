@@ -63,32 +63,11 @@
                 <StackPanel Spacing="10">
                     <ListView x:Name="ProjectList" ItemsSource="{x:Bind ViewModel.Projects, Mode=OneWay}"
                               SelectedItem="{x:Bind ViewModel.SelectedProject, Mode=TwoWay}"
-                              SelectionMode="Single" Background="Transparent">
-                        <ListView.ItemContainerStyle>
-                            <Style TargetType="ListViewItem">
-                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                <Setter Property="Padding" Value="0" />
-                                <Setter Property="Margin" Value="0,0,0,2" />
-                                <Setter Property="Background" Value="Transparent" />
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="ListViewItem">
-                                            <ListViewItemPresenter HorizontalContentAlignment="Stretch"
-                                                                   ContentMargin="2"
-                                                                   SelectedBackground="{StaticResource SelectedBorderBrush}"
-                                                                   SelectedPointerOverBackground="{StaticResource SelectedBorderBrush}"
-                                                                   SelectedPressedBackground="{StaticResource SelectedBorderBrush}"
-                                                                   PointerOverBackground="{StaticResource BgElevatedBrush}"
-                                                                   CornerRadius="14" />
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </ListView.ItemContainerStyle>
+                              SelectionMode="Single" Background="Transparent"
+                              ItemContainerStyle="{StaticResource ListViewItemStyle}">
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="vm:ProjectViewModel">
-                                <Border Style="{StaticResource CardBorderStyle}" Padding="12" Margin="0,2"
-                                        Background="{x:Bind IsSelected, Mode=OneWay, Converter={StaticResource SelectedBrushConverter}}">
+                                <Border Style="{StaticResource CardBorderStyle}" Padding="12" Margin="0,2">
                                     <Grid ColumnSpacing="12">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
@@ -98,7 +77,7 @@
                                         <Border Grid.Column="0" Width="44" Height="44" CornerRadius="10"
                                                 Background="{StaticResource BgElevatedBrush}" VerticalAlignment="Center">
                                             <FontIcon Glyph="{x:Bind TypeIconGlyph, Mode=OneWay}" FontSize="19"
-                                                      Foreground="{StaticResource AmberAccentBrush}" />
+                                                      Foreground="{StaticResource TealAccentBrush}" />
                                         </Border>
                                         <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                                             <TextBlock Text="{x:Bind Name, Mode=OneWay}" FontSize="14" FontWeight="SemiBold"
@@ -121,17 +100,18 @@
                     <!-- New project tile -->
                     <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Padding="0"
-                            Command="{x:Bind ViewModel.AddProjectCommand}" AutomationProperties.Name="Новый проект">
-                        <Border CornerRadius="14" BorderBrush="{StaticResource StrokeSoftBrush}" BorderThickness="1"
+                            Command="{x:Bind ViewModel.AddProjectCommand}" AutomationProperties.Name="Новый проект"
+                            Style="{StaticResource GhostButtonStyle}">
+                        <Border CornerRadius="10" BorderBrush="{StaticResource StrokeSoftBrush}" BorderThickness="1"
                                 Background="Transparent" Padding="12" HorizontalAlignment="Stretch">
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <Border Width="44" Height="44" CornerRadius="10" Background="{StaticResource BgCardBrush}">
-                                    <FontIcon Glyph="&#xE710;" FontSize="16" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <Border Width="40" Height="40" CornerRadius="8" Background="{StaticResource BgCardBrush}">
+                                    <FontIcon Glyph="&#xE710;" FontSize="15" Foreground="{StaticResource TextSecondaryBrush}" />
                                 </Border>
                                 <StackPanel Spacing="2" VerticalAlignment="Center">
-                                    <TextBlock Text="Новый проект" FontSize="14" FontWeight="SemiBold"
+                                    <TextBlock Text="Новый проект" FontSize="13" FontWeight="SemiBold"
                                                Foreground="{StaticResource TextPrimaryBrush}" />
-                                    <TextBlock Text="Добавить папку с проектом" FontSize="11"
+                                    <TextBlock Text="Добавить папку с проектом" FontSize="10"
                                                Foreground="{StaticResource TextTertiaryBrush}" />
                                 </StackPanel>
                             </StackPanel>

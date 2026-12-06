@@ -1,3 +1,4 @@
+using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Media;
@@ -22,17 +23,11 @@ public sealed class NullToFalseConverter : IValueConverter
         throw new NotSupportedException();
 }
 
-/// <summary>Returns selected highlight brush when true, default card brush when false.</summary>
+/// <summary>Returns transparent brush for selection (border handled by VisualState in template).</summary>
 public sealed class SelectedBrushConverter : IValueConverter
 {
-    private static Brush? _selected;
-    private static Brush? _default;
-
-    private static Brush Selected => _selected ??= (Brush)Microsoft.UI.Xaml.Application.Current.Resources["SelectedBorderBrush"];
-    private static Brush Default => _default ??= (Brush)Microsoft.UI.Xaml.Application.Current.Resources["BgCardBrush"];
-
     public object Convert(object value, Type targetType, object parameter, string language) =>
-        value is true ? Selected : Default;
+        new SolidColorBrush(Colors.Transparent);
 
     public object ConvertBack(object value, Type targetType, object parameter, string language) =>
         throw new NotSupportedException();
