@@ -6,22 +6,22 @@
     <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
     <conv:NullToFalseConverter x:Key="NullToFalseConverter" />
 
-    <!-- Graphite / slate dark theme with teal accent, amber secondary. No purple, no neon. -->
-    <Color x:Key="BgDeepColor">#FF121518</Color>
-    <Color x:Key="BgSurfaceColor">#FF1A1E23</Color>
-    <Color x:Key="BgCardColor">#FF20252B</Color>
-    <Color x:Key="BgCardHoverColor">#FF262C33</Color>
-    <Color x:Key="BgElevatedColor">#FF2A3038</Color>
-    <Color x:Key="StrokeSoftColor">#1FFFFFFF</Color>
-    <Color x:Key="TealAccentColor">#FF2E9E9E</Color>
-    <Color x:Key="TealAccentHoverColor">#FF37B0B0</Color>
-    <Color x:Key="AmberAccentColor">#FFD9A441</Color>
-    <Color x:Key="OkGreenColor">#FF5FAF7A</Color>
-    <Color x:Key="WarnAmberColor">#FFD9A441</Color>
-    <Color x:Key="ErrRedColor">#FFCC6666</Color>
-    <Color x:Key="TextPrimaryColor">#FFF2F4F6</Color>
-    <Color x:Key="TextSecondaryColor">#FFA6ADB6</Color>
-    <Color x:Key="TextTertiaryColor">#FF767E88</Color>
+    <!-- Graphite / slate dark theme with electric-teal accent. Single accent, warm charcoal neutrals. -->
+    <Color x:Key="BgDeepColor">#FF0C1014</Color>
+    <Color x:Key="BgSurfaceColor">#FF10161C</Color>
+    <Color x:Key="BgCardColor">#FF141C24</Color>
+    <Color x:Key="BgCardHoverColor">#FF18202A</Color>
+    <Color x:Key="BgElevatedColor">#FF1C2630</Color>
+    <Color x:Key="StrokeSoftColor">#FF2A3542</Color>
+    <Color x:Key="TealAccentColor">#FF4FD1E8</Color>
+    <Color x:Key="TealAccentHoverColor">#FF6FE8FA</Color>
+    <Color x:Key="AmberAccentColor">#FFE8B84D</Color>
+    <Color x:Key="OkGreenColor">#FF63D68C</Color>
+    <Color x:Key="WarnAmberColor">#FFE8B84D</Color>
+    <Color x:Key="ErrRedColor">#FFE86C6C</Color>
+    <Color x:Key="TextPrimaryColor">#FFE8EDF4</Color>
+    <Color x:Key="TextSecondaryColor">#FF9BA8BB</Color>
+    <Color x:Key="TextTertiaryColor">#FF6B7A8A</Color>
 
     <SolidColorBrush x:Key="BgDeepBrush" Color="{StaticResource BgDeepColor}" />
     <SolidColorBrush x:Key="BgSurfaceBrush" Color="{StaticResource BgSurfaceColor}" />
@@ -39,20 +39,20 @@
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
     <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}" />
 
-    <!-- Gradient accents (subtle, no neon) -->
+    <!-- Gradient accents (restrained, hero/CTA only) -->
     <LinearGradientBrush x:Key="TealGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FF17A2A2" Offset="0" />
-        <GradientStop Color="#FF2FBF8F" Offset="1" />
+        <GradientStop Color="#FF4FD1E8" Offset="0" />
+        <GradientStop Color="#FF3BB8CC" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="NavActiveGradientBrush" StartPoint="0,0.5" EndPoint="1,0.5">
-        <GradientStop Color="#33D9A441" Offset="0" />
-        <GradientStop Color="#402E9E9E" Offset="0.35" />
-        <GradientStop Color="#262E9E9E" Offset="1" />
+        <GradientStop Color="#1A4FD1E8" Offset="0" />
+        <GradientStop Color="#0D2A3B8C" Offset="0.5" />
+        <GradientStop Color="#0014181C" Offset="1" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="AmberSoftBrush" Color="#1FD9A441" />
-    <SolidColorBrush x:Key="GreenSoftBrush" Color="#1F5FAF7A" />
-    <SolidColorBrush x:Key="TealSoftBrush" Color="#1F2E9E9E" />
-    <SolidColorBrush x:Key="SelectedBorderBrush" Color="#FFD9A441" />
+    <SolidColorBrush x:Key="AmberSoftBrush" Color="#1FE8B84D" />
+    <SolidColorBrush x:Key="GreenSoftBrush" Color="#1F63D68C" />
+    <SolidColorBrush x:Key="TealSoftBrush" Color="#1F4FD1E8" />
+    <SolidColorBrush x:Key="SelectedBorderBrush" Color="#FFE8B84D" />
 
     <!-- Force WinUI control chrome dark regardless of system theme -->
     <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="{StaticResource BgDeepColor}" />
@@ -64,9 +64,56 @@
     <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="{StaticResource BgElevatedColor}" />
     <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="{StaticResource BgCardHoverColor}" />
     <SolidColorBrush x:Key="SubtleFillColorTransparentBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#10FFFFFF" />
     <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="{StaticResource BgSurfaceColor}" />
     <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="{StaticResource TealAccentColor}" />
+
+    <!-- ===== SPACING TOKENS (4px base) ===== -->
+    <x:Double x:Key="Space1">4</x:Double>
+    <x:Double x:Key="Space2">8</x:Double>
+    <x:Double x:Key="Space3">12</x:Double>
+    <x:Double x:Key="Space4">16</x:Double>
+    <x:Double x:Key="Space6">24</x:Double>
+    <x:Double x:Key="Space8">32</x:Double>
+    <x:Double x:Key="Space12">48</x:Double>
+    <x:Double x:Key="Space16">64</x:Double>
+
+    <!-- ===== RADIUS TOKENS (max 2 values) ===== -->
+    <x:Double x:Key="RadiusStandard">6</x:Double>
+    <x:Double x:Key="RadiusPill">999</x:Double>
+
+    <!-- ===== TYPOGRAPHY TOKENS ===== -->
+    <FontFamily x:Key="FontDisplay">JetBrains Mono</FontFamily>
+    <FontFamily x:Key="FontBody">IBM Plex Sans</FontFamily>
+    <FontFamily x:Key="FontMono">JetBrains Mono</FontFamily>
+
+    <!-- Modular scale 1.25, base 13px -->
+    <x:Double x:Key="TextCaption">11</x:Double>
+    <x:Double x:Key="TextSmall">12</x:Double>
+    <x:Double x:Key="TextBase">13</x:Double>
+    <x:Double x:Key="TextMedium">14</x:Double>
+    <x:Double x:Key="TextLarge">16</x:Double>
+    <x:Double x:Key="TextTitle">20</x:Double>
+    <x:Double x:Key="TextHeading">25</x:Double>
+    <x:Double x:Key="TextDisplay">32</x:Double>
+
+    <!-- Line heights -->
+    <x:Double x:Key="LeadingTight">1.2</x:Double>
+    <x:Double x:Key="LeadingSnug">1.35</x:Double>
+    <x:Double x:Key="LeadingNormal">1.55</x:Double>
+    <x:Double x:Key="LeadingRelaxed">1.65</x:Double>
+
+    <!-- Tracking -->
+    <x:Double x:Key="TrackingTight">-0.01</x:Double>
+    <x:Double x:Key="TrackingNormal">0</x:Double>
+    <x:Double x:Key="TrackingWide">0.05</x:Double>
+    <x:Double x:Key="TrackingWidest">0.1</x:Double>
+
+    <!-- Font weights -->
+    <FontWeight x:Key="WeightRegular">400</FontWeight>
+    <FontWeight x:Key="WeightMedium">500</FontWeight>
+    <FontWeight x:Key="WeightSemiBold">600</FontWeight>
+    <FontWeight x:Key="WeightBold">700</FontWeight>
 
     <Style x:Key="CardBorderStyle" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource BgCardBrush}" />
