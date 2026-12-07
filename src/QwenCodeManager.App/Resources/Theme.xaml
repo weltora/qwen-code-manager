@@ -222,13 +222,12 @@
         </Setter>
     </Style>
 
-    <!-- ListViewItem: simple setters — default template handles hover/press/selection correctly.
-         (ControlTemplate + ListViewItemPresenter triggers XamlCompiler crash MSB3073) -->
+    <!-- ListViewItem: simple setters — default template shows selection fill + hover.
+         No Background=Transparent (it suppresses the selection visual). -->
     <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Margin" Value="0,0,0,2" />
-        <Setter Property="Background" Value="Transparent" />
     </Style>
 
     <!-- Ghost button: no chrome, subtle hover fill -->
