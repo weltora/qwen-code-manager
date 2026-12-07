@@ -23,48 +23,61 @@ public sealed partial class ProjectsPage : Page
 
     private void ProjectList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        // Reset previously selected card border
-        if (_selectedContainer is not null)
+        try
         {
-            var oldCard = FindCardBorder(_selectedContainer);
-            if (oldCard is not null)
-            {
-                oldCard.BorderBrush = (Brush)Application.Current.Resources["StrokeSoftBrush"];
-                oldCard.BorderThickness = new Thickness(1);
-            }
-            _selectedContainer = null;
-        }
-
-        // Apply amber outline to newly selected card
-        if (ProjectList.SelectedItem is not null)
-        {
-            _selectedContainer = ProjectList.ItemContainerGenerator
-                .ContainerFromItem(ProjectList.SelectedItem) as ListViewItem;
+            // Reset previously selected card border
             if (_selectedContainer is not null)
             {
-                var card = FindCardBorder(_selectedContainer);
-                if (card is not null)
+                var oldCard = FindCardBorder(_selectedContainer);
+                if (oldCard is not null)
                 {
-                    card.BorderBrush = (Brush)Application.Current.Resources["AmberAccentBrush"];
-                    card.BorderThickness = new Thickness(2);
+                    oldCard.BorderBrush = (Brush)Application.Current.Resources["StrokeSoftBrush"];
+                    oldCard.BorderThickness = new Thickness(1);
+                }
+                _selectedContainer = null;
+            }
+
+            // Apply amber outline to newly selected card
+            if (ProjectList.SelectedItem is not null)
+            {
+                _selectedContainer = ProjectList.ItemContainerGenerator
+                    .ContainerFromItem(ProjectList.SelectedItem) as ListViewItem;
+                if (_selectedContainer is not null)
+                {
+                    var card = FindCardBorder(_selectedContainer);
+                    if (card is not null)
+                    {
+                        card.BorderBrush = (Brush)Application.Current.Resources["AmberAccentBrush"];
+                        card.BorderThickness = new Thickness(2);
+                    }
                 }
             }
+        }
+        catch
+        {
+            // Never let selection visual crash the app
         }
     }
 
     private static Border? FindCardBorder(DependencyObject parent)
     {
-        // Walk visual tree to find the card's Border (identified by CornerRadius.TopLeft > 0)
-        int children = VisualTreeHelper.GetChildrenCount(parent);
-        for (int i = 0; i < children; i++)
+        try
         {
-            var child = VisualTreeHelper.GetChild(parent, i);
-            if (child is Border border && border.CornerRadius.TopLeft > 0)
+            int children = VisualTreeHelper.GetChildrenCount(parent);
+            for (int i = 0; i < children; i++)
             {
-                return border;
+                var child = VisualTreeHelper.GetChild(parent, i);
+                if (child is Border border && border.CornerRadius.TopLeft > 0)
+                {
+                    return border;
+                }
+                var result = FindCardBorder(child);
+                if (result is not null) return result;
             }
-            var result = FindCardBorder(child);
-            if (result is not null) return result;
+        }
+        catch
+        {
+            // Visual tree not ready or broken — return null
         }
         return null;
     }
