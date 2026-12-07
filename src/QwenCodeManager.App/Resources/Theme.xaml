@@ -221,4 +221,19 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- ListViewItem: stretch content, no fill on hover/selected — outline handled by card border -->
+    <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,0,0,2" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <!-- Ghost button: no chrome — visual provided by inner content Border -->
+    <Style x:Key="GhostButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
 </ResourceDictionary>
