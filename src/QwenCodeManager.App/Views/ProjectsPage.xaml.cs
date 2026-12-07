@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using QwenCodeManager.App.Services;
 using QwenCodeManager.App.ViewModels;
 
@@ -10,6 +11,7 @@ public sealed partial class ProjectsPage : Page
     public MainViewModel ViewModel { get; }
 
     private ProjectViewModel? Selected => ViewModel.SelectedProject;
+    private ListViewItem? _selectedContainer;
 
     public ProjectsPage()
     {
@@ -17,6 +19,54 @@ public sealed partial class ProjectsPage : Page
         ViewModel = new MainViewModel(App.Services);
         DataContext = ViewModel;
         Loaded += async (_, _) => await ViewModel.ReloadAsync();
+    }
+
+    private void ProjectList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        // Reset previously selected card border
+        if (_selectedContainer is not null)
+        {
+            var card = FindCardBorder(_selectedContainer);
+            if (card is not null)
+            {
+                card.BorderBrush = (Brush)Application.Current.Resources["StrokeSoftBrush"];
+                card.BorderThickness = new Thickness(1);
+            }
+            _selectedContainer = null;
+        }
+
+        // Apply amber outline to newly selected card
+        if (ProjectList.SelectedItem is not null)
+        {
+            _selectedContainer = ProjectList.ItemContainerGenerator
+                .ContainerFromItem(ProjectList.SelectedItem) as ListViewItem;
+            if (_selectedContainer is not null)
+            {
+                var card = FindCardBorder(_selectedContainer);
+                if (card is not null)
+                {
+                    card.BorderBrush = (Brush)Application.Current.Resources["AmberAccentBrush"];
+                    card.BorderThickness = new Thickness(2);
+                }
+            }
+        }
+    }
+
+    private static Border? FindCardBorder(DependencyObject parent)
+    {
+        // Walk visual tree to find the card's Border (identified by CornerRadius > 0)
+        int children = VisualTreeHelper.GetChildrenCount(parent);
+        for (int i = 0; i < children; i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is Border border && border.CornerRadius != default)
+            {
+                return border;
+            }
+            var result = FindCardBorder(child);
+            if (result is not null) return result;
+        }
+        return null;
     }
 
     private void ContinueSelected_Click(object sender, RoutedEventArgs e) =>

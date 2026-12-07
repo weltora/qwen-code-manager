@@ -64,6 +64,7 @@
                     <ListView x:Name="ProjectList" ItemsSource="{x:Bind ViewModel.Projects, Mode=OneWay}"
                               SelectedItem="{x:Bind ViewModel.SelectedProject, Mode=TwoWay}"
                               SelectionMode="Single" Background="Transparent"
+                              SelectionChanged="ProjectList_SelectionChanged"
                               ItemContainerStyle="{StaticResource ListViewItemStyle}">
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="vm:ProjectViewModel">
