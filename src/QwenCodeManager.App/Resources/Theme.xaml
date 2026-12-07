@@ -222,54 +222,13 @@
         </Setter>
     </Style>
 
-    <!-- ListViewItem: outline-only selection — amber border when selected, no fill change -->
+    <!-- ListViewItem: simple setters — default template handles hover/press/selection correctly.
+         (ControlTemplate + ListViewItemPresenter triggers XamlCompiler crash MSB3073) -->
     <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ListViewItem">
-                    <Border x:Name="ItemBorder" Background="{TemplateBinding Background}"
-                            BorderBrush="Transparent" BorderThickness="2"
-                            CornerRadius="16" Padding="{TemplateBinding Padding}">
-                        <VisualStateManager.VisualStateGroups>
-                            <VisualStateGroup x:Name="CommonStates">
-                                <VisualState x:Name="Normal">
-                                    <VisualState.Setters>
-                                        <Setter Target="ItemBorder.Background" Value="Transparent" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                                <VisualState x:Name="PointerOver">
-                                    <VisualState.Setters>
-                                        <Setter Target="ItemBorder.Background" Value="{StaticResource BgCardHoverBrush}" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                                <VisualState x:Name="Pressed">
-                                    <VisualState.Setters>
-                                        <Setter Target="ItemBorder.Background" Value="{StaticResource BgElevatedBrush}" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                            </VisualStateGroup>
-                            <VisualStateGroup x:Name="SelectionStates">
-                                <VisualState x:Name="Unselected">
-                                    <VisualState.Setters>
-                                        <Setter Target="ItemBorder.BorderBrush" Value="Transparent" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                                <VisualState x:Name="Selected">
-                                    <VisualState.Setters>
-                                        <Setter Target="ItemBorder.BorderBrush" Value="{StaticResource AmberAccentBrush}" />
-                                    </VisualState.Setters>
-                                </VisualState>
-                            </VisualStateGroup>
-                        </VisualStateManager.VisualStateGroups>
-                        <ContentPresenter Content="{TemplateBinding Content}" />
-                    </Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
     </Style>
 
     <!-- Ghost button: no chrome, subtle hover fill -->

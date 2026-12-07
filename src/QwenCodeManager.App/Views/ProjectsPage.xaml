@@ -98,12 +98,12 @@
                     </ListView>
 
                     <!-- New project tile -->
-                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                    <Button HorizontalAlignment="Left" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Padding="0"
                             Command="{x:Bind ViewModel.AddProjectCommand}" AutomationProperties.Name="Новый проект"
                             Style="{StaticResource GhostButtonStyle}">
                         <Border CornerRadius="10" BorderBrush="{StaticResource StrokeSoftBrush}" BorderThickness="1"
-                                Background="Transparent" Padding="12" HorizontalAlignment="Stretch">
+                                Background="Transparent" Padding="12">
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <Border Width="40" Height="40" CornerRadius="8" Background="{StaticResource BgCardBrush}">
                                     <FontIcon Glyph="&#xE710;" FontSize="15" Foreground="{StaticResource TextSecondaryBrush}" />
