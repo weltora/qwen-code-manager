@@ -35,7 +35,7 @@
                 </StackPanel>
             </StackPanel>
 
-            <!-- Search (global, Cmd+K) -->
+            <!-- Search (global, Ctrl+K) -->
             <TextBox Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
                      Width="320" MaxWidth="400" Margin="0,0,24,0"
                      PlaceholderText="Поиск проектов… (Ctrl+K)"
@@ -44,20 +44,11 @@
                      BorderBrush="{StaticResource StrokeSoftBrush}"
                      BorderThickness="1"
                      CornerRadius="6"
-                     Padding="12,6,12,6"
-                     ToolTipService.ToolTip="Глобальный поиск проектов">
-                <TextBox.HeaderTemplate>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <FontIcon Glyph="&#xE721;" FontSize="12" Foreground="{StaticResource TextTertiaryBrush}" />
-                            <TextBlock Text="Поиск" FontSize="11" Foreground="{StaticResource TextTertiaryBrush}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </TextBox.HeaderTemplate>
-            </TextBox>
+                     Padding="12,4,12,4"
+                     ToolTipService.ToolTip="Глобальный поиск проектов" />
 
             <!-- Qwen status pill -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0" Spacing="10">
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,140,0" Spacing="10">
                 <Border x:Name="QwenStatusPill" Style="{StaticResource PillBorderStyle}"
                         Background="{StaticResource TealSoftBrush}"
                         Padding="8,4">
