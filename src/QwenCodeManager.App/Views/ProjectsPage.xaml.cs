@@ -26,11 +26,11 @@ public sealed partial class ProjectsPage : Page
         // Reset previously selected card border
         if (_selectedContainer is not null)
         {
-            var card = FindCardBorder(_selectedContainer);
-            if (card is not null)
+            var oldCard = FindCardBorder(_selectedContainer);
+            if (oldCard is not null)
             {
-                card.BorderBrush = (Brush)Application.Current.Resources["StrokeSoftBrush"];
-                card.BorderThickness = new Thickness(1);
+                oldCard.BorderBrush = (Brush)Application.Current.Resources["StrokeSoftBrush"];
+                oldCard.BorderThickness = new Thickness(1);
             }
             _selectedContainer = null;
         }
@@ -54,12 +54,12 @@ public sealed partial class ProjectsPage : Page
 
     private static Border? FindCardBorder(DependencyObject parent)
     {
-        // Walk visual tree to find the card's Border (identified by CornerRadius > 0)
+        // Walk visual tree to find the card's Border (identified by CornerRadius.TopLeft > 0)
         int children = VisualTreeHelper.GetChildrenCount(parent);
         for (int i = 0; i < children; i++)
         {
             var child = VisualTreeHelper.GetChild(parent, i);
-            if (child is Border border && border.CornerRadius != default)
+            if (child is Border border && border.CornerRadius.TopLeft > 0)
             {
                 return border;
             }
